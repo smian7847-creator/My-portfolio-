@@ -1,8 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { Github, Linkedin, Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ParticleField from '@/components/3d/ParticleField'
+
+const socials = [
+  { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub', brand: '#e6edf3' },
+  { icon: Linkedin, href: 'https://linkedin.com/in/mian-saeed-44a1432b7', label: 'LinkedIn', brand: '#0a66c2' },
+  { icon: Mail, href: 'mailto:saeedmian074@gmail.com', label: 'Email', brand: '#ea4335' },
+  { icon: Phone, href: 'tel:03346269777', label: 'Phone', brand: '#25d366' },
+]
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -72,7 +79,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
@@ -85,7 +92,7 @@ export default function Hero() {
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6"
             >
               <span className="text-white">Muhammad</span>
@@ -97,7 +104,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
               className="mb-8"
             >
               <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-muted-foreground">
@@ -109,7 +116,7 @@ export default function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-muted-foreground mb-10 leading-relaxed"
             >
               Motivated Computer Science student with strong project experience in mobile app development, 
@@ -120,7 +127,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12"
             >
               <Button
@@ -144,15 +151,10 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
               className="flex items-center justify-center lg:justify-start gap-4"
             >
-              {[
-                { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub' },
-                { icon: Linkedin, href: 'https://linkedin.com/in/mian-saeed-44a1432b7', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:saeedmian074@gmail.com', label: 'Email' },
-                { icon: Phone, href: 'tel:03346269777', label: 'Phone' },
-              ].map((social) => (
+              {socials.map((social) => (
                 <motion.a
                   key={social.label}
                   href={social.href}
@@ -160,7 +162,8 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-12 h-12 rounded-xl glass flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
+                  style={{ '--brand': social.brand } as React.CSSProperties}
+                  className="group/social w-12 h-12 rounded-xl glass flex items-center justify-center text-muted-foreground transition-colors duration-300 hover:text-[var(--brand)] hover:bg-[var(--brand)]/10 hover:shadow-lg hover:shadow-[var(--brand)]/20"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -173,7 +176,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
+            transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
             className="flex-shrink-0 order-1 lg:order-2"
           >
             <div className="relative group">
@@ -187,7 +190,9 @@ export default function Hero() {
                   <img
                     src="/profile.jpg"
                     alt="Muhammad Saeed"
-                    className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105"
+                    width={768}
+                    height={1360}
+                    className="w-full h-full object-cover object-[center_20%] rounded-full transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               </div>
@@ -219,23 +224,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex flex-col items-center gap-2 cursor-pointer"
-          onClick={() => scrollToSection('#about')}
-        >
-          <span className="text-xs text-muted-foreground">Scroll Down</span>
-          <ArrowDown className="w-4 h-4 text-muted-foreground" />
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

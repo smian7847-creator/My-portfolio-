@@ -19,10 +19,10 @@ const skillCategories = [
     icon: Code2,
     color: 'from-blue-500 to-cyan-500',
     skills: [
-      { name: 'Python', level: 90 },
-      { name: 'C++', level: 75 },
-      { name: 'Dart', level: 85 },
-      { name: 'JavaScript', level: 70 },
+      { name: 'Python' },
+      { name: 'C++' },
+      { name: 'Dart' },
+      { name: 'JavaScript' },
     ],
   },
   {
@@ -30,10 +30,10 @@ const skillCategories = [
     icon: Brain,
     color: 'from-purple-500 to-pink-500',
     skills: [
-      { name: 'TensorFlow/Keras', level: 80 },
-      { name: 'OpenCV', level: 85 },
-      { name: 'Scikit-learn', level: 75 },
-      { name: 'NLP', level: 70 },
+      { name: 'TensorFlow/Keras' },
+      { name: 'OpenCV' },
+      { name: 'Scikit-learn' },
+      { name: 'NLP' },
     ],
   },
   {
@@ -41,11 +41,11 @@ const skillCategories = [
     icon: Smartphone,
     color: 'from-green-500 to-emerald-500',
     skills: [
-      { name: 'Flutter', level: 90 },
-      { name: 'Supabase', level: 90 },
-      { name: 'SQLite', level: 80 },
-      { name: 'Firebase', level: 75 },
-      { name: 'REST APIs', level: 85 },
+      { name: 'Flutter' },
+      { name: 'Supabase' },
+      { name: 'SQLite' },
+      { name: 'Firebase' },
+      { name: 'REST APIs' },
     ],
   },
   {
@@ -53,11 +53,11 @@ const skillCategories = [
     icon: Layers,
     color: 'from-orange-500 to-red-500',
     skills: [
-      { name: 'React', level: 75 },
-      { name: 'Supabase', level: 90 },
-      { name: 'HTML/CSS', level: 80 },
-      { name: 'Tailwind CSS', level: 85 },
-      { name: 'TypeScript', level: 70 },
+      { name: 'React' },
+      { name: 'Supabase' },
+      { name: 'HTML/CSS' },
+      { name: 'Tailwind CSS' },
+      { name: 'TypeScript' },
     ],
   },
 ]
@@ -71,34 +71,18 @@ const specializedSkills = [
   { name: 'API Integration', icon: MessageSquare, description: 'RESTful services, third-party APIs' },
 ]
 
-function SkillBar({ skill, index }: { skill: { name: string; level: number }; index: number }) {
-  const [isHovered, setIsHovered] = useState(false)
-
+function SkillChip({ skill, index }: { skill: { name: string }; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+    <motion.span
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.5 + index * 0.05 }}
       viewport={{ once: true }}
-      className="mb-4"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      whileHover={{ scale: 1.05 }}
+      className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-white hover:bg-white/10 hover:border-white/20 transition-colors cursor-default"
     >
-      <div className="flex justify-between mb-2">
-        <span className="text-sm font-medium text-white">{skill.name}</span>
-        <span className="text-sm text-muted-foreground">{skill.level}%</span>
-      </div>
-      <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
-          viewport={{ once: true }}
-          className={`h-full rounded-full bg-gradient-to-r ${isHovered ? 'from-blue-400 to-purple-500' : 'from-blue-500 to-purple-600'
-            } transition-all duration-300`}
-        />
-      </div>
-    </motion.div>
+      {skill.name}
+    </motion.span>
   )
 }
 
@@ -120,13 +104,13 @@ export default function Skills() {
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
             className="inline-block px-4 py-2 rounded-full glass text-sm text-muted-foreground mb-4"
           >
             My Expertise
@@ -134,7 +118,7 @@ export default function Skills() {
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
           >
             Skills &{' '}
@@ -143,7 +127,7 @@ export default function Skills() {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
             className="max-w-2xl mx-auto text-muted-foreground"
           >
             A comprehensive toolkit built through hands-on project experience and continuous learning
@@ -154,7 +138,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           className="flex flex-wrap justify-center gap-2 mb-12"
         >
           {skillCategories.map((category, index) => (
@@ -193,9 +177,11 @@ export default function Skills() {
                 {skillCategories[activeCategory].title}
               </h3>
             </div>
-            {skillCategories[activeCategory].skills.map((skill, index) => (
-              <SkillBar key={skill.name} skill={skill} index={index} />
-            ))}
+            <div className="flex flex-wrap gap-3">
+              {skillCategories[activeCategory].skills.map((skill, index) => (
+                <SkillChip key={skill.name} skill={skill} index={index} />
+              ))}
+            </div>
           </div>
         </motion.div>
 
@@ -203,7 +189,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
         >
           <h3 className="text-2xl md:text-3xl font-bold text-center mb-10">
             Specialized <span className="text-gradient">Expertise</span>
@@ -214,7 +200,7 @@ export default function Skills() {
                 key={skill.name}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.5 + index * 0.05 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.02, y: -5 }}
                 className="glass rounded-xl p-6 group hover:bg-white/10 transition-all cursor-pointer"

@@ -11,9 +11,9 @@ const navLinks = [
 ]
 
 const socialLinks = [
-  { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/mian-saeed-44a1432b7', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:saeedmian074@gmail.com', label: 'Email' },
+  { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub', brand: '#e6edf3' },
+  { icon: Linkedin, href: 'https://linkedin.com/in/mian-saeed-44a1432b7', label: 'LinkedIn', brand: '#0a66c2' },
+  { icon: Mail, href: 'mailto:saeedmian074@gmail.com', label: 'Email', brand: '#ea4335' },
 ]
 
 export default function Footer() {
@@ -36,7 +36,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             viewport={{ once: true }}
           >
             <a 
@@ -67,7 +67,8 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors"
+                  style={{ '--brand': social.brand } as React.CSSProperties}
+                  className="w-10 h-10 rounded-lg glass flex items-center justify-center text-muted-foreground transition-colors duration-300 hover:text-[var(--brand)] hover:bg-[var(--brand)]/10 hover:shadow-lg hover:shadow-[var(--brand)]/20"
                   aria-label={social.label}
                 >
                   <social.icon className="w-4 h-4" />
@@ -80,7 +81,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
             viewport={{ once: true }}
           >
             <h4 className="text-lg font-semibold text-white mb-4">
@@ -108,7 +109,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             viewport={{ once: true }}
           >
             <h4 className="text-lg font-semibold text-white mb-4">
@@ -144,7 +145,7 @@ export default function Footer() {
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
           viewport={{ once: true }}
           className="pt-8 border-t border-white/5"
         >

@@ -109,13 +109,13 @@ export default function Experience() {
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
             className="inline-block px-4 py-2 rounded-full glass text-sm text-muted-foreground mb-4"
           >
             Journey
@@ -123,7 +123,7 @@ export default function Experience() {
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
           >
             Experience &{' '}
@@ -137,7 +137,7 @@ export default function Experience() {
             <motion.h3
               initial={{ opacity: 0, x: -30 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
               className="text-2xl font-bold text-white flex items-center gap-3"
             >
               <Briefcase className="w-6 h-6 text-blue-400" />
@@ -149,7 +149,7 @@ export default function Experience() {
                 key={`${exp.company}-${exp.role}`}
                 initial={{ opacity: 0, y: 50 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.4 + index * 0.2 }}
+                transition={{ duration: 0.45, delay: 0.5 + index * 0.1 }}
                 className="relative"
               >
                 <div className="glass rounded-2xl p-6 md:p-8 group hover:bg-white/10 transition-colors">
@@ -187,7 +187,7 @@ export default function Experience() {
                         key={i}
                         initial={{ opacity: 0, x: -20 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.4, delay: 0.6 + index * 0.2 + i * 0.1 }}
+                        transition={{ duration: 0.4, delay: 0.6 + index * 0.1 + i * 0.05 }}
                         className="flex items-start gap-3 p-3 rounded-xl bg-white/5"
                       >
                         <achievement.icon className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
@@ -209,7 +209,7 @@ export default function Experience() {
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            transition={{ duration: 0.4, delay: 0.25 }}
             className="space-y-8"
           >
             <h3 className="text-2xl font-bold text-white flex items-center gap-3">

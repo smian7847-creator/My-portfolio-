@@ -13,7 +13,7 @@ import './App.css'
 // Loading Screen Component
 function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2000)
+    const timer = setTimeout(onComplete, 700)
     return () => clearTimeout(timer)
   }, [onComplete])
 
@@ -38,13 +38,13 @@ function LoadingScreen({ onComplete }: { onComplete: () => void }) {
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: 200 }}
-          transition={{ duration: 1.5, ease: 'easeInOut' }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
           className="h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto"
         />
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.15 }}
           className="mt-4 text-sm text-muted-foreground"
         >
           Loading Portfolio...
