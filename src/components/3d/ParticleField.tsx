@@ -1,6 +1,7 @@
 import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import ErrorBoundary from '@/components/ErrorBoundary'
 
 function Particles() {
   const meshRef = useRef<THREE.Points>(null)
@@ -148,18 +149,22 @@ function NeuralConnections() {
 export default function ParticleField() {
   return (
     <div className="absolute inset-0 -z-10">
-      <Canvas
-        camera={{ position: [0, 0, 8], fov: 60 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
-      >
-        <ambientLight intensity={0.5} />
-        <pointLight position={[10, 10, 10]} intensity={1} />
-        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#8b5cf6" />
-        <Particles />
-        <FloatingCubes />
-        <NeuralConnections />
-      </Canvas>
+      {/* The scene is decorative: if WebGL is unavailable or the renderer
+          fails, degrade to no background instead of crashing the page. */}
+      <ErrorBoundary name="ParticleField" fallback={null}>
+        <Canvas
+          camera={{ position: [0, 0, 8], fov: 60 }}
+          dpr={[1, 2]}
+          gl={{ antialias: true, alpha: true }}
+        >
+          <ambientLight intensity={0.5} />
+          <pointLight position={[10, 10, 10]} intensity={1} />
+          <pointLight position={[-10, -10, -10]} intensity={0.5} color="#8b5cf6" />
+          <Particles />
+          <FloatingCubes />
+          <NeuralConnections />
+        </Canvas>
+      </ErrorBoundary>
     </div>
   )
 }
