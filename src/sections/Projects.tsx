@@ -1,5 +1,5 @@
-import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { useRef, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect } from 'react'
 import {
   ExternalLink,
   Github,
@@ -16,6 +16,11 @@ import {
 import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import FilterPills from '@/components/FilterPills'
+import GradientIcon from '@/components/GradientIcon'
+import Section from '@/components/Section'
+import SectionHeader from '@/components/SectionHeader'
+import { useSectionInView } from '@/hooks/use-section-in-view'
 
 const projects = [
   {
@@ -105,6 +110,11 @@ const projects = [
 
 const categories = ['All', 'AI/ML', 'Computer Vision', 'Flutter', 'Web', 'Python']
 
+const orbs = [
+  'top-1/4 right-0 w-96 h-96 bg-purple-500/5 blur-[150px]',
+  'bottom-1/4 left-0 w-96 h-96 bg-blue-500/5 blur-[150px]',
+]
+
 function ProjectCard({
   project,
   index,
@@ -146,9 +156,11 @@ function ProjectCard({
       <div className="relative p-6 flex flex-col flex-1">
         {/* Header */}
         <div className="flex items-start justify-between gap-3 mb-4">
-          <div className={`w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center`}>
-            <project.icon className="w-6 h-6 text-white" />
-          </div>
+          <GradientIcon
+            icon={project.icon}
+            gradient={project.color}
+            className="shrink-0"
+          />
           <Badge variant="secondary" className="bg-white/5 text-muted-foreground shrink-0">
             {project.category}
           </Badge>
@@ -260,9 +272,12 @@ function ProjectModal({
                 <X className="w-4 h-4" />
               </button>
 
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${project.color} flex items-center justify-center mb-5`}>
-                <project.icon className="w-7 h-7 text-white" />
-              </div>
+              <GradientIcon
+                icon={project.icon}
+                gradient={project.color}
+                size="lg"
+                className="mb-5"
+              />
 
               <Badge variant="secondary" className="bg-white/5 text-muted-foreground mb-3">
                 {project.category}
@@ -310,8 +325,7 @@ function ProjectModal({
 }
 
 export default function Projects() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const { ref, isInView } = useSectionInView()
   const [activeCategory, setActiveCategory] = useState('All')
   const [selected, setSelected] = useState<typeof projects[0] | null>(null)
 
@@ -320,88 +334,47 @@ export default function Projects() {
     : projects.filter(p => p.category === activeCategory)
 
   return (
-    <section id="projects" className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[150px]" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[150px]" />
+    <Section id="projects" orbs={orbs}>
+      <SectionHeader
+        ref={ref}
+        isInView={isInView}
+        eyebrow="My Work"
+        title="Featured"
+        highlight="Projects"
+        description="A showcase of my work across AI, mobile development, and software engineering"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4, delay: 0.05 }}
-            className="inline-block px-4 py-2 rounded-full glass text-sm text-muted-foreground mb-4"
-          >
-            My Work
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
-          >
-            Featured{' '}
-            <span className="text-gradient">Projects</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="max-w-2xl mx-auto text-muted-foreground"
-          >
-            A showcase of my work across AI, mobile development, and software engineering
-          </motion.p>
-        </motion.div>
+      {/* Category Filter */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="mb-12"
+      >
+        <FilterPills
+          items={categories}
+          activeItem={activeCategory}
+          onSelect={setActiveCategory}
+          variant="gradient"
+        />
+      </motion.div>
 
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
-        >
-          {categories.map((category) => (
-            <motion.button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${activeCategory === category
-                  ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                  : 'glass text-muted-foreground hover:text-white'
-                }`}
-            >
-              {category}
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* Projects Grid */}
-        <motion.div
-          layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
-        >
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index}
-              onOpen={setSelected}
-            />
-          ))}
-        </motion.div>
-      </div>
+      {/* Projects Grid */}
+      <motion.div
+        layout
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+      >
+        {filteredProjects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            onOpen={setSelected}
+          />
+        ))}
+      </motion.div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
-    </section>
+    </Section>
   )
 }

@@ -1,15 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ParticleField from '@/components/3d/ParticleField'
-
-const socials = [
-  { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub', brand: '#e6edf3' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/mian-saeed-44a1432b7', label: 'LinkedIn', brand: '#0a66c2' },
-  { icon: Mail, href: 'mailto:saeedmian074@gmail.com', label: 'Email', brand: '#ea4335' },
-  { icon: Phone, href: 'tel:03346269777', label: 'Phone', brand: '#25d366' },
-]
+import SocialLink from '@/components/SocialLink'
+import { scrollToSection } from '@/lib/scroll'
+import { heroSocials } from '@/lib/site-data'
+import { gradientButtonClass } from '@/lib/styles'
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -29,13 +25,6 @@ export default function Hero() {
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
 
   return (
     <section
@@ -133,7 +122,7 @@ export default function Hero() {
               <Button
                 size="lg"
                 onClick={() => scrollToSection('#projects')}
-                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-6 text-base rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all"
+                className={`px-8 py-6 text-base ${gradientButtonClass}`}
               >
                 View My Work
               </Button>
@@ -154,20 +143,12 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex items-center justify-center lg:justify-start gap-4"
             >
-              {socials.map((social) => (
-                <motion.a
+              {heroSocials.map((social) => (
+                <SocialLink
                   key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  style={{ '--brand': social.brand } as React.CSSProperties}
-                  className="group/social w-12 h-12 rounded-xl glass flex items-center justify-center text-muted-foreground transition-colors duration-300 hover:text-[var(--brand)] hover:bg-[var(--brand)]/10 hover:shadow-lg hover:shadow-[var(--brand)]/20"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </motion.a>
+                  social={social}
+                  className="group/social"
+                />
               ))}
             </motion.div>
           </div>

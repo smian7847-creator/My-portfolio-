@@ -1,15 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, Code2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-
-const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-]
+import GradientIcon from '@/components/GradientIcon'
+import { scrollToSection } from '@/lib/scroll'
+import { navItems } from '@/lib/site-data'
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -38,11 +32,8 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
+  const goToSection = (href: string) => {
+    scrollToSection(href)
     setIsMobileMenuOpen(false)
   }
 
@@ -65,15 +56,18 @@ export default function Navigation() {
               href="#home"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToSection('#home')
+                goToSection('#home')
               }}
               className="flex items-center gap-2 group"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-blue-500/25 transition-shadow">
-                <Code2 className="w-5 h-5 text-white" />
-              </div>
+              <GradientIcon
+                icon={Code2}
+                gradient="from-blue-500 to-purple-600"
+                size="sm"
+                className="rounded-xl group-hover:shadow-lg group-hover:shadow-blue-500/25 transition-shadow"
+              />
               <span className="text-lg font-bold text-gradient hidden sm:block">
                 Muhammad Saeed
               </span>
@@ -87,7 +81,7 @@ export default function Navigation() {
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault()
-                    scrollToSection(item.href)
+                    goToSection(item.href)
                   }}
                   className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
                     activeSection === item.href.slice(1)
@@ -143,7 +137,7 @@ export default function Navigation() {
                     href={item.href}
                     onClick={(e) => {
                       e.preventDefault()
-                      scrollToSection(item.href)
+                      goToSection(item.href)
                     }}
                     className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                       activeSection === item.href.slice(1)
