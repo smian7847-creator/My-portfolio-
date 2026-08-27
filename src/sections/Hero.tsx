@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ParticleField from '@/components/3d/ParticleField'
+import { scrollToSection } from '@/lib/scroll'
 
 const socials = [
   { icon: Github, href: 'https://github.com/Msaeed-cyber', label: 'GitHub', brand: '#e6edf3' },
@@ -29,13 +30,6 @@ export default function Hero() {
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
 
   return (
     <section

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, Code2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { scrollToSection } from '@/lib/scroll'
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -38,11 +39,8 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
+  const navigateTo = (href: string) => {
+    scrollToSection(href)
     setIsMobileMenuOpen(false)
   }
 
@@ -65,7 +63,7 @@ export default function Navigation() {
               href="#home"
               onClick={(e) => {
                 e.preventDefault()
-                scrollToSection('#home')
+                navigateTo('#home')
               }}
               className="flex items-center gap-2 group"
               whileHover={{ scale: 1.05 }}
@@ -87,7 +85,7 @@ export default function Navigation() {
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault()
-                    scrollToSection(item.href)
+                    navigateTo(item.href)
                   }}
                   className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
                     activeSection === item.href.slice(1)
@@ -143,7 +141,7 @@ export default function Navigation() {
                     href={item.href}
                     onClick={(e) => {
                       e.preventDefault()
-                      scrollToSection(item.href)
+                      navigateTo(item.href)
                     }}
                     className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                       activeSection === item.href.slice(1)

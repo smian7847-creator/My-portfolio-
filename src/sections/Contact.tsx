@@ -9,18 +9,23 @@ import {
   Send,
   MessageSquare,
   User,
-  CheckCircle
+  CheckCircle,
+  AlertCircle,
+  Loader2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { sendContactMessage, type ContactDelivery } from '@/lib/contact'
+
+const CONTACT_EMAIL = 'saeedmian074@gmail.com'
 
 const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'saeedmian074@gmail.com',
-    href: 'mailto:saeedmian074@gmail.com',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     brand: '#ea4335',
   },
   {
@@ -57,21 +62,34 @@ const socialLinks = [
 export default function Contact() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [delivery, setDelivery] = useState<ContactDelivery | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Simulate form submission
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setIsSubmitted(false)
+    setError(null)
+    setIsSubmitting(true)
+
+    try {
+      const result = await sendContactMessage(formData)
+      setDelivery(result)
       setFormData({ name: '', email: '', message: '' })
-    }, 3000)
+    } catch (cause) {
+      console.error('Contact form submission failed', cause)
+      setError(
+        cause instanceof Error
+          ? `${cause.message} Please email ${CONTACT_EMAIL} directly.`
+          : `Sending failed. Please email ${CONTACT_EMAIL} directly.`,
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -194,7 +212,7 @@ export default function Contact() {
                 Send a Message
               </h3>
 
-              {isSubmitted ? (
+              {delivery ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -204,14 +222,33 @@ export default function Contact() {
                     <CheckCircle className="w-8 h-8 text-green-400" />
                   </div>
                   <h4 className="text-xl font-semibold text-white mb-2">
-                    Message Sent!
+                    {delivery === 'endpoint' ? 'Message Sent!' : 'Email Drafted'}
                   </h4>
                   <p className="text-muted-foreground">
-                    Thank you for reaching out. I'll get back to you soon.
+                    {delivery === 'endpoint'
+                      ? "Thank you for reaching out. I'll get back to you soon."
+                      : `Your mail app should be open with the message ready to send to ${CONTACT_EMAIL}.`}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setDelivery(null)}
+                    className="mt-6 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    Send another message
+                  </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {error && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-sm text-red-300"
+                    >
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
                   <div>
                     <label className="block text-sm font-medium text-muted-foreground mb-2">
                       <User className="w-4 h-4 inline mr-2" />
@@ -259,10 +296,15 @@ export default function Contact() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-6 rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all"
+                    disabled={isSubmitting}
+                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-6 rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all disabled:opacity-60"
                   >
-                    <Send className="w-4 h-4 mr-2" />
-                    Send Message
+                    {isSubmitting ? (
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    ) : (
+                      <Send className="w-4 h-4 mr-2" />
+                    )}
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               )}

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Code2, Github, Linkedin, Mail, Heart } from 'lucide-react'
+import { scrollToSection } from '@/lib/scroll'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -17,13 +18,6 @@ const socialLinks = [
 ]
 
 export default function Footer() {
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
     <footer className="relative py-16 overflow-hidden">
       {/* Background */}

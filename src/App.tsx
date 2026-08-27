@@ -10,6 +10,8 @@ import Experience from './sections/Experience'
 import Contact from './sections/Contact'
 import './App.css'
 
+const FONT_READY_TIMEOUT_MS = 3000
+
 // Loading Screen Component
 function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
@@ -59,10 +61,30 @@ function App() {
   const [isReady, setIsReady] = useState(false)
 
   useEffect(() => {
-    // Preload fonts and critical resources
-    document.fonts.ready.then(() => {
-      setIsReady(true)
-    })
+    // Preload fonts and critical resources. Font loading must never keep the
+    // app behind the loading screen, so failures and unsupported browsers
+    // resolve the ready state anyway.
+    let cancelled = false
+    const markReady = () => {
+      if (!cancelled) setIsReady(true)
+    }
+    const fallbackTimer = setTimeout(markReady, FONT_READY_TIMEOUT_MS)
+
+    if (!document.fonts) {
+      markReady()
+    } else {
+      document.fonts.ready
+        .then(markReady)
+        .catch((error: unknown) => {
+          console.error('Font preloading failed; rendering with fallback fonts', error)
+          markReady()
+        })
+    }
+
+    return () => {
+      cancelled = true
+      clearTimeout(fallbackTimer)
+    }
   }, [])
 
   return (
